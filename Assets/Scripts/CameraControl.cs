@@ -8,6 +8,7 @@ public class CameraControl : MonoBehaviour
     [SerializeField] AnimationCurve clampCurve;
     private Vector2 mouseDelta;
     private float mouseDeltaX, mouseDeltaY;
+    [SerializeField] Transform playerTransform;
 
     private void Start()
     {
@@ -22,7 +23,8 @@ public class CameraControl : MonoBehaviour
         if(clampingEnabled) mouseDeltaY = Mathf.Clamp(mouseDeltaY, -clampValue, clampValue);
         mouseDelta = new Vector2(mouseDeltaX, mouseDeltaY);
 
-        transform.parent.localEulerAngles = new Vector3(mouseDelta.y * -1, mouseDelta.x, 0);
+        transform.parent.localEulerAngles = new Vector3(mouseDelta.y * -1, 0, 0);
+        playerTransform.localEulerAngles = new Vector3(0, mouseDelta.x, 0);
     }
 
 }

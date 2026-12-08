@@ -1,10 +1,12 @@
+using System;
 using UnityEngine;
 
 public class Magnet : MonoBehaviour
 {
     Rigidbody rb;
     [SerializeField] Transform targetTransform, attractedTransform;
-    [SerializeField] float maxDistToTarget = 1, repositionStrength = 4;
+    [SerializeField] float maxDistToTarget = 1, magnetizeStrength = 4;
+    [SerializeField] AnimationCurve magnetStrengthMod;
 
     private void Start()
     {
@@ -12,15 +14,12 @@ public class Magnet : MonoBehaviour
     }
     private void Update()
     {
-        Vector3 displacementTowardsPlayer = targetTransform.position - transform.position;
-        if (displacementTowardsPlayer.magnitude > maxDistToTarget)
-        {
-            Attract(displacementTowardsPlayer);
-        }
+        Vector3 displacementTowardsTarget = targetTransform.position - transform.position;
+        Attract(displacementTowardsTarget);
     }
 
     void Attract(Vector3 displacement)
     {
-        rb.AddForceAtPosition(displacement.normalized * repositionStrength, transform.position);
+        rb.AddForceAtPosition(displacement.normalized * magnetizeStrength * magnetStrengthMod.Evaluate(displacement.magnitude/maxDistToTarget), transform.position);
     }
 }
